@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, Github, Linkedin, ArrowRight } from 'lucide-react';
+import { Mail, ArrowRight } from 'lucide-react';
 
 const Contact = () => {
   return (
@@ -18,11 +18,11 @@ const Contact = () => {
         </a>
 
         <div className="flex justify-center gap-6">
-          <a href="#" className="p-4 bg-background border border-surface rounded-full text-textMuted hover:text-primary hover:border-primary transition-all group">
-            <Github size={24} className="group-hover:scale-110 transition-transform" />
+          <a href="#" className="p-4 bg-background border border-surface rounded-full text-textMuted hover:text-primary hover:border-primary transition-all group font-bold font-display flex items-center justify-center w-[120px]">
+            GitHub
           </a>
-          <a href="#" className="p-4 bg-background border border-surface rounded-full text-textMuted hover:text-primary hover:border-primary transition-all group">
-            <Linkedin size={24} className="group-hover:scale-110 transition-transform" />
+          <a href="#" className="p-4 bg-background border border-surface rounded-full text-textMuted hover:text-primary hover:border-primary transition-all group font-bold font-display flex items-center justify-center w-[120px]">
+            LinkedIn
           </a>
           <a href="#" className="p-4 bg-background border border-surface rounded-full text-textMuted hover:text-primary hover:border-primary transition-all group flex items-center justify-center font-bold font-display w-[58px] h-[58px]">
             CV
