@@ -1,8 +1,10 @@
 import React from 'react';
-import { ArrowRight, Mail, Terminal } from 'lucide-react';
+import { ArrowRight, Mail, Terminal, Download } from 'lucide-react';
 import { personalInfo } from '../data/projects';
 
 const Hero = () => {
+  const cvUrl = `${import.meta.env.BASE_URL || '/'}CV_LeDucTai.docx`;
+
   return (
     <section id="home" className="pt-32 pb-16 md:pt-40 md:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <div className="max-w-4xl">
@@ -44,11 +46,19 @@ const Hero = () => {
             <ArrowRight size={16} />
           </a>
           <a 
-            href="#contact" 
+            href={cvUrl}
+            download="CV_LeDucTai.docx"
             className="inline-flex items-center justify-center gap-2 bg-[#FCFBF8] hover:bg-[#ECE8DE] border border-[#DDD9D0] text-[#171717] px-6 py-3 rounded-xl font-semibold text-sm transition-all shadow-2xs cursor-pointer"
           >
-            <Mail size={16} className="text-[#6F6B63]" />
-            <span>Liên Hệ Hợp Tác</span>
+            <Download size={16} className="text-[#A88A5A]" />
+            <span>Tải CV (Word)</span>
+          </a>
+          <a 
+            href="#contact" 
+            className="inline-flex items-center justify-center gap-2 bg-transparent hover:bg-[#ECE8DE]/60 text-[#6F6B63] hover:text-[#171717] px-5 py-3 rounded-xl font-medium text-sm transition-all cursor-pointer"
+          >
+            <Mail size={16} />
+            <span>Liên Hệ</span>
           </a>
         </div>
 

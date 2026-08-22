@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Download } from 'lucide-react';
 import { personalInfo } from '../data/projects';
 
 const Header = () => {
@@ -22,6 +22,8 @@ const Header = () => {
     { name: 'Liên hệ', href: '#contact' },
   ];
 
+  const cvUrl = `${import.meta.env.BASE_URL || '/'}CV_LeDucTai.docx`;
+
   return (
     <header 
       className={`fixed w-full top-0 z-50 transition-colors duration-200 ${
@@ -37,7 +39,7 @@ const Header = () => {
         </a>
         
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center space-x-7">
+        <nav className="hidden md:flex items-center space-x-6">
           {navLinks.map((link) => (
             <a 
               key={link.name} 
@@ -47,6 +49,16 @@ const Header = () => {
               {link.name}
             </a>
           ))}
+          
+          <a 
+            href={cvUrl} 
+            download="CV_LeDucTai.docx"
+            className="text-[#171717] hover:text-[#A88A5A] border border-[#DDD9D0] bg-[#FCFBF8] hover:bg-[#ECE8DE] text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors inline-flex items-center gap-1.5 shadow-2xs cursor-pointer"
+          >
+            <Download size={14} />
+            <span>Tải CV</span>
+          </a>
+
           <a 
             href="#projects" 
             className="bg-[#A88A5A] hover:bg-[#80683F] text-[#FCFBF8] text-xs font-semibold px-4 py-2 rounded-lg transition-colors inline-flex items-center gap-1.5 shadow-sm"
@@ -79,14 +91,25 @@ const Header = () => {
               {link.name}
             </a>
           ))}
-          <a 
-            href="#projects" 
-            className="bg-[#A88A5A] hover:bg-[#80683F] text-[#FCFBF8] text-center text-sm font-semibold px-4 py-2.5 rounded-lg transition-colors flex items-center justify-center gap-2 mt-2"
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            <span>Xem Dự Án</span>
-            <ArrowUpRight size={16} />
-          </a>
+          
+          <div className="flex gap-2 pt-2">
+            <a 
+              href={cvUrl} 
+              download="CV_LeDucTai.docx"
+              className="flex-1 bg-[#FCFBF8] hover:bg-[#ECE8DE] border border-[#DDD9D0] text-[#171717] text-center text-sm font-semibold px-3 py-2.5 rounded-lg transition-colors flex items-center justify-center gap-1.5"
+            >
+              <Download size={15} />
+              <span>Tải CV</span>
+            </a>
+            <a 
+              href="#projects" 
+              className="flex-1 bg-[#A88A5A] hover:bg-[#80683F] text-[#FCFBF8] text-center text-sm font-semibold px-3 py-2.5 rounded-lg transition-colors flex items-center justify-center gap-1.5"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <span>Xem Dự Án</span>
+              <ArrowUpRight size={15} />
+            </a>
+          </div>
         </div>
       )}
     </header>
