@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { personalInfo } from '../data/projects';
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -7,53 +8,85 @@ const Header = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 30);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Giới thiệu', href: '#about' },
+    { name: 'Dự án', href: '#projects' },
+    { name: 'Kỹ năng', href: '#skills' },
+    { name: 'Học vấn & Kinh nghiệm', href: '#experience' },
+    { name: 'Liên hệ', href: '#contact' },
   ];
 
   return (
-    <header className={`fixed w-full top-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-background/90 backdrop-blur-md border-b border-surface py-3' : 'bg-transparent py-5'}`}>
+    <header 
+      className={`fixed w-full top-0 z-50 transition-colors duration-200 ${
+        isScrolled ? 'bg-[#FCFBF8]/95 backdrop-blur-md border-b border-[#DDD9D0] py-3.5 shadow-sm' : 'bg-[#F7F5EF]/95 py-5'
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
-        <a href="#" className="text-2xl font-display font-bold text-primary">Tài.</a>
+        <a href="#home" className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-[#171717] hover:text-[#A88A5A] transition-colors">
+          <span className="w-8 h-8 rounded-lg bg-[#A88A5A] flex items-center justify-center text-[#FCFBF8] font-black text-sm">
+            T
+          </span>
+          <span>{personalInfo.name}</span>
+        </a>
         
         {/* Desktop Nav */}
-        <nav className="hidden md:flex space-x-8">
+        <nav className="hidden md:flex items-center space-x-7">
           {navLinks.map((link) => (
-            <a key={link.name} href={link.href} className="text-textMuted hover:text-textMain transition-colors text-sm font-medium">
+            <a 
+              key={link.name} 
+              href={link.href} 
+              className="text-[#6F6B63] hover:text-[#171717] transition-colors text-sm font-medium"
+            >
               {link.name}
             </a>
           ))}
+          <a 
+            href="#projects" 
+            className="bg-[#A88A5A] hover:bg-[#80683F] text-[#FCFBF8] text-xs font-semibold px-4 py-2 rounded-lg transition-colors inline-flex items-center gap-1.5 shadow-sm"
+          >
+            <span>Xem Dự Án</span>
+            <ArrowUpRight size={14} />
+          </a>
         </nav>
 
         {/* Mobile menu button */}
-        <button className="md:hidden text-textMain" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+        <button 
+          aria-label="Toggle navigation"
+          className="md:hidden text-[#6F6B63] hover:text-[#171717] p-2 rounded-lg bg-[#FCFBF8] border border-[#DDD9D0]" 
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+        >
+          {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
       {/* Mobile Nav */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-surface absolute top-full left-0 w-full border-b border-surface/50 p-4 flex flex-col space-y-4">
+        <div className="md:hidden bg-[#FCFBF8] border-b border-[#DDD9D0] p-4 flex flex-col space-y-3 shadow-lg">
           {navLinks.map((link) => (
             <a 
               key={link.name} 
               href={link.href} 
-              className="text-textMuted hover:text-primary transition-colors text-lg"
+              className="text-[#6F6B63] hover:text-[#171717] hover:bg-[#ECE8DE] px-3 py-2 rounded-lg transition-colors text-sm font-medium"
               onClick={() => setMobileMenuOpen(false)}
             >
               {link.name}
             </a>
           ))}
+          <a 
+            href="#projects" 
+            className="bg-[#A88A5A] hover:bg-[#80683F] text-[#FCFBF8] text-center text-sm font-semibold px-4 py-2.5 rounded-lg transition-colors flex items-center justify-center gap-2 mt-2"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            <span>Xem Dự Án</span>
+            <ArrowUpRight size={16} />
+          </a>
         </div>
       )}
     </header>
