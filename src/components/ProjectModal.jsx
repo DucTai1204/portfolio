@@ -1,5 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { X, ChevronLeft, ChevronRight, CheckCircle2, ShieldAlert, Cpu, Server, ZoomIn, Image as ImageIcon } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, CheckCircle2, ShieldAlert, Cpu, Server, ZoomIn, ImageIcon } from 'lucide-react';
+
+const InfoBlock = ({ icon: Icon, title, children }) => (
+  <div className="rounded-2xl border border-[#E3DCCF] bg-[#F5F1EA] p-5">
+    <div className="mb-2 flex items-center gap-2 text-sm font-bold text-[#7D6946] sm:text-base">
+      <Icon size={18} className="text-[#A88A5A]" />
+      <span>{title}</span>
+    </div>
+    {children}
+  </div>
+);
 
 const ProjectModal = ({ project, onClose }) => {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
@@ -11,11 +21,7 @@ const ProjectModal = ({ project, onClose }) => {
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
-        if (isZoomed) {
-          setIsZoomed(false);
-        } else {
-          onClose();
-        }
+        isZoomed ? setIsZoomed(false) : onClose();
       }
       if (e.key === 'ArrowRight' && images.length > 1) {
         setActiveImageIndex((prev) => (prev + 1) % images.length);
@@ -31,101 +37,82 @@ const ProjectModal = ({ project, onClose }) => {
   if (!project) return null;
 
   return (
-    <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-sm overflow-y-auto"
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/60 p-3 backdrop-blur-sm sm:p-6"
       onClick={onClose}
     >
-      <div 
-        className="bg-[#FCFBF8] border border-[#DDD9D0] rounded-2xl w-full max-w-5xl overflow-hidden relative max-h-[92vh] flex flex-col my-auto shadow-2xl"
+      <div
+        className="relative my-auto flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-[24px] border border-[#E3DCCF] bg-[#FFFDF9] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Modal Top Bar */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#DDD9D0] bg-[#F7F5EF]">
+        <div className="flex items-center justify-between border-b border-[#E3DCCF] bg-[#F5F1EA] px-5 py-4">
           <div className="flex items-center gap-2.5 overflow-hidden pr-4">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#A88A5A] shrink-0"></span>
-            <h2 className="text-base sm:text-lg font-bold text-[#171717] truncate">
-              {project.title}
-            </h2>
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#A88A5A]" />
+            <h2 className="truncate text-base font-bold text-[#171717] sm:text-lg">{project.title}</h2>
           </div>
-
-          <button 
+          <button
             onClick={onClose}
-            aria-label="Đóng cửa sổ"
-            className="p-2 bg-[#FCFBF8] hover:bg-[#ECE8DE] border border-[#DDD9D0] text-[#6F6B63] hover:text-[#171717] rounded-lg transition-colors shrink-0 cursor-pointer"
+            aria-label="Đóng"
+            className="shrink-0 rounded-lg border border-[#E3DCCF] bg-[#FFFDF9] p-2 text-[#5F5A52] hover:bg-[#F0E9DF] hover:text-[#171717]"
           >
             <X size={18} />
           </button>
         </div>
-        
-        {/* Modal Body */}
-        <div className="overflow-y-auto flex-1 p-6 space-y-8">
-          {/* Header Info */}
+
+        <div className="flex-1 space-y-6 overflow-y-auto p-5 sm:p-6">
           <div>
-            <div className="flex flex-wrap items-center gap-2 mb-3">
-              <span className="px-3 py-1 bg-[#A88A5A]/15 text-[#80683F] border border-[#A88A5A]/30 text-xs font-bold rounded-md uppercase">
+            <div className="mb-3 flex flex-wrap items-center gap-2">
+              <span className="rounded-md border border-[#E3DCCF] bg-[#F5F1EA] px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-[#7D6946]">
                 {project.role}
               </span>
               {project.technologies.map((tech) => (
-                <span 
-                  key={tech} 
-                  className="px-2.5 py-0.5 bg-[#F7F5EF] text-[#6F6B63] text-xs font-medium rounded border border-[#DDD9D0]"
-                >
+                <span key={tech} className="rounded border border-[#E3DCCF] bg-[#F5F1EA] px-2 py-0.5 text-xs text-[#5F5A52]">
                   {tech}
                 </span>
               ))}
             </div>
-
-            <p className="text-base sm:text-lg text-[#171717] leading-relaxed">
-              {project.shortDescription}
-            </p>
+            <p className="text-base leading-relaxed text-[#171717] sm:text-lg">{project.shortDescription}</p>
           </div>
 
-          {/* Screenshot Gallery Section */}
           {images.length > 0 && (
-            <div className="bg-[#F7F5EF] border border-[#DDD9D0] rounded-xl p-5">
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-2">
+            <div className="rounded-2xl border border-[#E3DCCF] bg-[#F5F1EA] p-4 sm:p-5">
+              <div className="mb-3 flex items-center justify-between">
+                <div className="flex items-center gap-2 text-sm font-bold text-[#171717] sm:text-base">
                   <ImageIcon size={16} className="text-[#A88A5A]" />
-                  <h3 className="text-sm sm:text-base font-bold text-[#171717]">
-                    Hình Ảnh Giao Diện & Kiến Trúc Sản Phẩm
-                  </h3>
+                  <span>Hình ảnh dự án</span>
                 </div>
-                <span className="text-xs text-[#6F6B63] font-mono">
-                  {activeImageIndex + 1} / {images.length} hình ảnh
+                <span className="font-mono text-xs text-[#5F5A52]">
+                  {activeImageIndex + 1} / {images.length}
                 </span>
               </div>
 
-              {/* Main Active Viewer */}
-              <div className="relative rounded-lg overflow-hidden border border-[#DDD9D0] bg-[#ECE8DE] min-h-[260px] sm:min-h-[380px] flex items-center justify-center group">
-                <img 
-                  src={currentImage.img} 
-                  alt={currentImage.title} 
-                  className="max-h-[440px] w-auto max-w-full object-contain cursor-zoom-in transition-transform duration-200"
+              <div className="relative flex min-h-[240px] items-center justify-center overflow-hidden rounded-xl border border-[#E3DCCF] bg-[#EFE7DA] sm:min-h-[380px]">
+                <img
+                  src={currentImage.img}
+                  alt={currentImage.title}
+                  className="max-h-[440px] w-auto max-w-full cursor-zoom-in object-contain"
                   onClick={() => setIsZoomed(true)}
                 />
-                
-                {/* Zoom prompt badge */}
-                <button 
+                <button
                   onClick={() => setIsZoomed(true)}
-                  className="absolute top-3 right-3 bg-[#FCFBF8]/95 hover:bg-[#A88A5A] hover:text-[#FCFBF8] text-[#171717] text-xs px-2.5 py-1.5 rounded-md border border-[#DDD9D0] flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                  className="absolute right-3 top-3 flex items-center gap-1.5 rounded-md border border-[#E3DCCF] bg-[#FFFDF9]/95 px-2.5 py-1.5 text-xs text-[#171717] hover:bg-[#A88A5A] hover:text-white"
                 >
                   <ZoomIn size={14} /> Phóng to
                 </button>
 
-                {/* Prev / Next buttons */}
                 {images.length > 1 && (
                   <>
-                    <button 
+                    <button
                       onClick={() => setActiveImageIndex((prev) => (prev - 1 + images.length) % images.length)}
                       aria-label="Hình trước"
-                      className="absolute left-3 top-1/2 -translate-y-1/2 p-2 bg-[#FCFBF8]/95 hover:bg-[#A88A5A] hover:text-[#FCFBF8] text-[#171717] rounded-lg border border-[#DDD9D0] transition-colors cursor-pointer shadow-sm"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 rounded-lg border border-[#E3DCCF] bg-[#FFFDF9]/95 p-2 text-[#171717] hover:bg-[#A88A5A] hover:text-white"
                     >
                       <ChevronLeft size={20} />
                     </button>
-                    <button 
+                    <button
                       onClick={() => setActiveImageIndex((prev) => (prev + 1) % images.length)}
                       aria-label="Hình tiếp theo"
-                      className="absolute right-3 top-1/2 -translate-y-1/2 p-2 bg-[#FCFBF8]/95 hover:bg-[#A88A5A] hover:text-[#FCFBF8] text-[#171717] rounded-lg border border-[#DDD9D0] transition-colors cursor-pointer shadow-sm"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg border border-[#E3DCCF] bg-[#FFFDF9]/95 p-2 text-[#171717] hover:bg-[#A88A5A] hover:text-white"
                     >
                       <ChevronRight size={20} />
                     </button>
@@ -133,34 +120,22 @@ const ProjectModal = ({ project, onClose }) => {
                 )}
               </div>
 
-              {/* Image Caption */}
-              <div className="mt-3 p-3.5 bg-[#FCFBF8] border border-[#DDD9D0] rounded-lg shadow-2xs">
-                <div className="text-sm font-bold text-[#171717] mb-1">
-                  {currentImage.title}
-                </div>
-                <div className="text-xs text-[#6F6B63] leading-relaxed">
-                  {currentImage.caption}
-                </div>
+              <div className="mt-3 rounded-lg border border-[#E3DCCF] bg-[#FFFDF9] p-3.5">
+                <div className="mb-1 text-sm font-bold text-[#171717]">{currentImage.title}</div>
+                <div className="text-xs leading-relaxed text-[#5F5A52]">{currentImage.caption}</div>
               </div>
 
-              {/* Thumbnail Strip */}
               {images.length > 1 && (
-                <div className="flex gap-2.5 mt-3 overflow-x-auto pb-1">
+                <div className="mt-3 flex gap-2.5 overflow-x-auto pb-1">
                   {images.map((imgItem, idx) => (
                     <button
                       key={idx}
                       onClick={() => setActiveImageIndex(idx)}
-                      className={`shrink-0 w-20 h-14 rounded-md overflow-hidden border transition-all cursor-pointer bg-[#ECE8DE] ${
-                        activeImageIndex === idx 
-                          ? 'border-[#A88A5A] ring-2 ring-[#A88A5A]/40' 
-                          : 'border-[#DDD9D0] opacity-70 hover:opacity-100'
+                      className={`h-14 w-20 shrink-0 overflow-hidden rounded-md border bg-[#EFE7DA] ${
+                        activeImageIndex === idx ? 'border-[#A88A5A] ring-2 ring-[#A88A5A]/40' : 'border-[#E3DCCF] opacity-70 hover:opacity-100'
                       }`}
                     >
-                      <img 
-                        src={imgItem.img} 
-                        alt={imgItem.title} 
-                        className="w-full h-full object-cover"
-                      />
+                      <img src={imgItem.img} alt={imgItem.title} className="h-full w-full object-cover" />
                     </button>
                   ))}
                 </div>
@@ -168,99 +143,66 @@ const ProjectModal = ({ project, onClose }) => {
             </div>
           )}
 
-          {/* Details Grid: Problem, Solution, Role, Results */}
-          <div className="grid md:grid-cols-2 gap-6">
-            {/* Left Column: Problem & Approach */}
-            <div className="space-y-6">
-              <div className="bg-[#F7F5EF] border border-[#DDD9D0] p-5 rounded-xl">
-                <div className="flex items-center gap-2 text-[#80683F] font-bold text-sm sm:text-base mb-2">
-                  <ShieldAlert size={18} className="text-[#A88A5A]" />
-                  <span>Bài Toán Đặt Ra</span>
-                </div>
-                <p className="text-xs sm:text-sm text-[#6F6B63] leading-relaxed">
-                  {project.problem}
-                </p>
-              </div>
-
-              <div className="bg-[#F7F5EF] border border-[#DDD9D0] p-5 rounded-xl">
-                <div className="flex items-center gap-2 text-[#80683F] font-bold text-sm sm:text-base mb-2">
-                  <Cpu size={18} className="text-[#A88A5A]" />
-                  <span>Giải Pháp & Kiến Trúc Kỹ Thuật</span>
-                </div>
-                <p className="text-xs sm:text-sm text-[#6F6B63] leading-relaxed">
-                  {project.approach}
-                </p>
-              </div>
+          <div className="grid gap-5 md:grid-cols-2">
+            <div className="space-y-5">
+              <InfoBlock icon={ShieldAlert} title="Bài toán đặt ra">
+                <p className="text-xs leading-relaxed text-[#5F5A52] sm:text-sm">{project.problem}</p>
+              </InfoBlock>
+              <InfoBlock icon={Cpu} title="Giải pháp & kiến trúc">
+                <p className="text-xs leading-relaxed text-[#5F5A52] sm:text-sm">{project.approach}</p>
+              </InfoBlock>
             </div>
 
-            {/* Right Column: Role & Results */}
-            <div className="space-y-6">
-              <div className="bg-[#F7F5EF] border border-[#DDD9D0] p-5 rounded-xl">
-                <div className="flex items-center gap-2 text-[#80683F] font-bold text-sm sm:text-base mb-2">
-                  <Server size={18} className="text-[#A88A5A]" />
-                  <span>Trách Nhiệm & Đóng Góp Cá Nhân</span>
+            <div className="space-y-5">
+              <InfoBlock icon={Server} title="Vai trò của tôi">
+                <p className="text-xs leading-relaxed text-[#5F5A52] sm:text-sm">{project.myRole}</p>
+              </InfoBlock>
+              <InfoBlock icon={CheckCircle2} title="Kết quả & bài học">
+                <p className="mb-3 text-xs leading-relaxed text-[#5F5A52] sm:text-sm">{project.result}</p>
+                <div className="rounded-lg border border-[#E3DCCF] bg-[#FFFDF9] p-3">
+                  <span className="mb-0.5 block text-xs font-semibold text-[#A88A5A]">Đúc kết:</span>
+                  <span className="text-xs text-[#5F5A52]">{project.lessons}</span>
                 </div>
-                <p className="text-xs sm:text-sm text-[#6F6B63] leading-relaxed">
-                  {project.myRole}
-                </p>
-              </div>
-
-              <div className="bg-[#F7F5EF] border border-[#DDD9D0] p-5 rounded-xl">
-                <div className="flex items-center gap-2 text-[#80683F] font-bold text-sm sm:text-base mb-2">
-                  <CheckCircle2 size={18} className="text-[#A88A5A]" />
-                  <span>Kết Quả & Bài Học Kinh Nghiệm</span>
-                </div>
-                <p className="text-xs sm:text-sm text-[#6F6B63] leading-relaxed mb-3">
-                  {project.result}
-                </p>
-                <div className="p-3 bg-[#FCFBF8] border border-[#DDD9D0] rounded-lg">
-                  <span className="text-xs font-semibold text-[#A88A5A] block mb-0.5">Điểm đúc kết:</span>
-                  <span className="text-xs text-[#6F6B63]">{project.lessons}</span>
-                </div>
-              </div>
+              </InfoBlock>
             </div>
           </div>
         </div>
 
-        {/* Modal Footer */}
-        <div className="px-6 py-3.5 bg-[#F7F5EF] border-t border-[#DDD9D0] flex items-center justify-between text-xs text-[#6F6B63]">
+        <div className="flex items-center justify-between border-t border-[#E3DCCF] bg-[#F5F1EA] px-5 py-3.5 text-xs text-[#5F5A52]">
           <span>Lê Đức Tài — Software Engineer</span>
-          <button 
+          <button
             onClick={onClose}
-            className="px-4 py-1.5 bg-[#FCFBF8] hover:bg-[#ECE8DE] border border-[#DDD9D0] text-[#171717] rounded-lg transition-colors font-medium cursor-pointer shadow-2xs"
+            className="rounded-lg border border-[#E3DCCF] bg-[#FFFDF9] px-4 py-1.5 font-medium text-[#171717] hover:bg-[#F0E9DF]"
           >
             Đóng
           </button>
         </div>
       </div>
 
-      {/* Lightbox Zoom Modal */}
       {isZoomed && (
-        <div 
-          className="fixed inset-0 z-[100] bg-black/90 flex flex-col items-center justify-center p-4"
+        <div
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/90 p-4"
           onClick={() => setIsZoomed(false)}
         >
-          <button 
+          <button
             onClick={() => setIsZoomed(false)}
             aria-label="Đóng phóng to"
-            className="absolute top-5 right-5 p-3 bg-[#FCFBF8] border border-[#DDD9D0] text-[#171717] rounded-full hover:bg-[#ECE8DE] transition-colors cursor-pointer shadow-lg"
+            className="absolute right-5 top-5 rounded-full border border-[#E3DCCF] bg-[#FFFDF9] p-3 text-[#171717] hover:bg-[#F0E9DF]"
           >
             <X size={24} />
           </button>
-
-          <img 
-            src={currentImage.img} 
-            alt={currentImage.title} 
-            className="max-h-[85vh] max-w-[90vw] object-contain rounded-lg border border-[#DDD9D0]"
+          <img
+            src={currentImage.img}
+            alt={currentImage.title}
+            className="max-h-[85vh] max-w-[90vw] rounded-lg border border-[#E3DCCF] object-contain"
             onClick={(e) => e.stopPropagation()}
           />
-          
-          <div 
-            className="mt-4 px-6 py-2.5 bg-[#FCFBF8] border border-[#DDD9D0] rounded-xl text-center max-w-2xl shadow-lg"
+          <div
+            className="mt-4 max-w-2xl rounded-xl border border-[#E3DCCF] bg-[#FFFDF9] px-6 py-2.5 text-center"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="text-sm font-bold text-[#171717]">{currentImage.title}</div>
-            <div className="text-xs text-[#6F6B63]">{currentImage.caption}</div>
+            <div className="text-xs text-[#5F5A52]">{currentImage.caption}</div>
           </div>
         </div>
       )}

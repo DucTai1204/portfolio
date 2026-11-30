@@ -1,107 +1,96 @@
 import React from 'react';
-import { BookOpen, Terminal, CheckCircle2, GraduationCap, Award } from 'lucide-react';
+import { BookOpen, GraduationCap, Award, Terminal } from 'lucide-react';
 import { personalInfo } from '../data/projects';
 
 const About = () => {
   return (
-    <section id="about" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#DDD9D0]">
-      <div className="grid lg:grid-cols-12 gap-12 items-start">
-        {/* Left Column: Text & Philosophy */}
-        <div className="lg:col-span-7 space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#FCFBF8] border border-[#DDD9D0] text-[#A88A5A] text-xs font-semibold uppercase tracking-wider shadow-xs">
-            <BookOpen size={14} /> Giới Thiệu Bản Thân
-          </div>
-          
-          <h2 className="text-3xl sm:text-4xl font-bold text-[#171717]">
-            Kỹ Sư Phần Mềm Đam Mê Đám Mây & AI
-          </h2>
+    <section id="about" className="mx-auto max-w-6xl border-t border-[#E3DCCF] px-4 py-20 sm:px-6 lg:px-8">
+      <div className="mb-8">
+        <div className="mb-3 inline-flex items-center gap-2 rounded-md border border-[#E3DCCF] bg-[#FFFDF9] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A88A5A]">
+          <BookOpen size={14} />
+          <span>Giới thiệu</span>
+        </div>
+        <h2 className="text-3xl font-bold tracking-[-0.04em] text-[#171717] sm:text-4xl">
+          Kỹ sư phần mềm với tư duy sản phẩm và kỹ thuật rõ ràng
+        </h2>
+      </div>
 
-          <div className="space-y-4 text-[#6F6B63] text-base leading-relaxed">
-            <p>
-              Tôi là <strong className="text-[#171717]">{personalInfo.name}</strong>, hiện đang theo học chuyên ngành Công nghệ Thông tin tại <strong className="text-[#171717]">{personalInfo.education.school}</strong>, trực thuộc {personalInfo.education.faculty}.
-            </p>
-            <p>
-              Với điểm học tập tích lũy <strong className="text-[#171717]">GPA {personalInfo.education.gpa4} (Thang 10: {personalInfo.education.gpa10} - {personalInfo.education.rank})</strong>, tôi luôn duy trì tinh thần học tập nghiêm túc, kết hợp lý thuyết nền tảng vững chắc với việc trực tiếp nghiên cứu, lập trình và xây dựng các dự án công nghệ thực tế.
-            </p>
-            <p>
-              Định hướng chuyên môn của tôi tập trung vào việc phát triển hệ thống web mở rộng, kiến trúc hạ tầng đám mây <strong className="text-[#171717]">AWS (Multi-VPC, Peering, EC2, RDS)</strong> và ứng dụng <strong className="text-[#171717]">Trí tuệ nhân tạo (Computer Vision, Deep Learning CNN, AI Proctoring)</strong>.
-            </p>
-          </div>
+      <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+        <div className="space-y-5 text-base leading-relaxed text-[#5F5A52]">
+          <p>
+            Tôi là <strong className="text-[#171717]">{personalInfo.name}</strong>, đang học chuyên ngành Công nghệ Thông tin tại <strong className="text-[#171717]">{personalInfo.education.school}</strong>, trong lĩnh vực {personalInfo.education.faculty}.
+          </p>
+          <p>
+            Với GPA <strong className="text-[#171717]">{personalInfo.education.gpa4}</strong> và xếp loại <strong className="text-[#171717]">{personalInfo.education.rank}</strong>, tôi luôn tìm cách kết hợp nền tảng học thuật với thực chiến qua các dự án thực tế.
+          </p>
+          <p>
+            Tôi tập trung vào phát triển hệ thống web, hạ tầng AWS và AI ứng dụng, với mục tiêu xây dựng sản phẩm bền vững, dễ mở rộng và có giá trị thực tiễn.
+          </p>
 
-          {/* Education Highlight Card */}
-          <div className="bg-[#FCFBF8] border border-[#DDD9D0] p-5 rounded-2xl shadow-xs">
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-xl bg-[#F7F5EF] border border-[#DDD9D0] text-[#A88A5A] flex items-center justify-center">
+          <div className="rounded-2xl border border-[#E3DCCF] bg-[#FFFDF9] p-5">
+            <div className="mb-4 flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E3DCCF] bg-[#F5F1EA] text-[#A88A5A]">
                 <GraduationCap size={20} />
               </div>
               <div>
                 <h3 className="text-base font-bold text-[#171717]">{personalInfo.education.school}</h3>
-                <p className="text-xs text-[#6F6B63]">{personalInfo.education.faculty} ({personalInfo.education.period})</p>
+                <p className="text-xs text-[#5F5A52]">{personalInfo.education.faculty}</p>
               </div>
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-3 pt-3 border-t border-[#DDD9D0]">
-              <div className="bg-[#F7F5EF] p-3 rounded-lg border border-[#DDD9D0]">
-                <span className="text-xs text-[#6F6B63] block">Điểm tích lũy GPA:</span>
-                <span className="text-sm font-bold text-[#171717]">{personalInfo.education.gpa4} <span className="text-xs font-normal text-[#6F6B63]">({personalInfo.education.gpa10})</span></span>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="rounded-xl border border-[#E3DCCF] bg-[#F5F1EA] p-3">
+                <div className="text-[11px] uppercase tracking-[0.12em] text-[#5F5A52]">GPA</div>
+                <div className="mt-1 text-sm font-bold text-[#171717]">{personalInfo.education.gpa4}</div>
               </div>
-              <div className="bg-[#F7F5EF] p-3 rounded-lg border border-[#DDD9D0]">
-                <span className="text-xs text-[#6F6B63] block">Xếp loại học lực:</span>
-                <span className="text-sm font-bold text-[#80683F] flex items-center gap-1">
-                  <Award size={15} className="text-[#A88A5A]" /> {personalInfo.education.rank}
-                </span>
+              <div className="rounded-xl border border-[#E3DCCF] bg-[#F5F1EA] p-3">
+                <div className="text-[11px] uppercase tracking-[0.12em] text-[#5F5A52]">Học lực</div>
+                <div className="mt-1 flex items-center gap-1 text-sm font-bold text-[#7D6946]">
+                  <Award size={14} className="text-[#A88A5A]" />
+                  {personalInfo.education.rank}
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Right Column: Profile Card */}
-        <div className="lg:col-span-5">
-          <div className="bg-[#FCFBF8] border border-[#DDD9D0] rounded-2xl p-6 sm:p-8 shadow-xs sticky top-24">
-            <div className="flex items-center gap-4 mb-6 pb-6 border-b border-[#DDD9D0]">
-              <div className="w-16 h-16 rounded-xl bg-[#A88A5A] flex items-center justify-center text-[#FCFBF8] font-black text-2xl shadow-sm">
-                T
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[#171717]">{personalInfo.name}</h3>
-                <p className="text-xs text-[#80683F] font-medium mt-0.5">{personalInfo.title}</p>
-                <p className="text-xs text-[#6F6B63] mt-0.5">{personalInfo.education.school}</p>
-              </div>
+        <aside className="rounded-[28px] border border-[#E3DCCF] bg-[#FFFDF9] p-5 shadow-[0_18px_40px_rgba(23,23,23,0.04)] lg:sticky lg:top-24 lg:h-fit">
+          <div className="mb-5 flex items-center gap-4 border-b border-[#E3DCCF] pb-5">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#A88A5A] text-2xl font-black text-white">
+              T
             </div>
-
-            <div className="space-y-4 text-xs sm:text-sm">
-              <div className="flex justify-between py-1.5 border-b border-[#DDD9D0]">
-                <span className="text-[#6F6B63]">Chuyên ngành:</span>
-                <span className="text-[#171717] font-medium">CNTT, Robot & Trí tuệ Nhân tạo</span>
-              </div>
-              <div className="flex justify-between py-1.5 border-b border-[#DDD9D0]">
-                <span className="text-[#6F6B63]">Điểm số GPA:</span>
-                <span className="text-[#171717] font-bold">{personalInfo.education.gpa4} ({personalInfo.education.gpa10})</span>
-              </div>
-              <div className="flex justify-between py-1.5 border-b border-[#DDD9D0]">
-                <span className="text-[#6F6B63]">Thời gian đào tạo:</span>
-                <span className="text-[#171717] font-medium">{personalInfo.education.period}</span>
-              </div>
-              <div className="flex justify-between py-1.5 border-b border-[#DDD9D0]">
-                <span className="text-[#6F6B63]">Địa điểm:</span>
-                <span className="text-[#171717] font-medium">{personalInfo.contact.location}</span>
-              </div>
-              <div className="flex justify-between py-1.5">
-                <span className="text-[#6F6B63]">Email liên hệ:</span>
-                <span className="text-[#80683F] font-mono font-medium">{personalInfo.contact.email}</span>
-              </div>
-            </div>
-
-            <div className="mt-6 pt-6 border-t border-[#DDD9D0]">
-              <div className="p-3.5 bg-[#F7F5EF] rounded-lg border border-[#DDD9D0] flex items-center gap-3">
-                <Terminal size={18} className="text-[#A88A5A] shrink-0" />
-                <span className="text-xs text-[#6F6B63]">
-                  Sẵn sàng tham gia các dự án phát triển phần mềm, kiến trúc đám mây và ứng dụng AI.
-                </span>
-              </div>
+            <div>
+              <h3 className="text-xl font-bold text-[#171717]">{personalInfo.name}</h3>
+              <p className="text-xs uppercase tracking-[0.1em] text-[#A88A5A]">{personalInfo.title}</p>
             </div>
           </div>
-        </div>
+
+          <div className="space-y-3 text-sm text-[#5F5A52]">
+            <div className="flex items-center justify-between border-b border-[#E3DCCF] pb-2">
+              <span>Chuyên ngành</span>
+              <span className="font-medium text-[#171717]">CNTT & AI</span>
+            </div>
+            <div className="flex items-center justify-between border-b border-[#E3DCCF] pb-2">
+              <span>GPA</span>
+              <span className="font-medium text-[#171717]">{personalInfo.education.gpa4}</span>
+            </div>
+            <div className="flex items-center justify-between border-b border-[#E3DCCF] pb-2">
+              <span>Thời gian</span>
+              <span className="font-medium text-[#171717]">{personalInfo.education.period}</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span>Địa điểm</span>
+              <span className="font-medium text-[#171717]">{personalInfo.contact.location}</span>
+            </div>
+          </div>
+
+          <div className="mt-5 rounded-xl border border-[#E3DCCF] bg-[#F5F1EA] p-3">
+            <div className="flex items-center gap-3 text-sm text-[#5F5A52]">
+              <Terminal size={18} className="text-[#A88A5A]" />
+              <span>Sẵn sàng cộng tác với các dự án phần mềm, cloud và AI.</span>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
   );

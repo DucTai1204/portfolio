@@ -2,113 +2,108 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X, ArrowUpRight, Download } from 'lucide-react';
 import { personalInfo } from '../data/projects';
 
+const navLinks = [
+  { name: 'Giới thiệu', href: '#about' },
+  { name: 'Dự án', href: '#projects' },
+  { name: 'Kỹ năng', href: '#skills' },
+  { name: 'Kinh nghiệm', href: '#experience' },
+  { name: 'Liên hệ', href: '#contact' },
+];
+
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'Giới thiệu', href: '#about' },
-    { name: 'Dự án', href: '#projects' },
-    { name: 'Kỹ năng', href: '#skills' },
-    { name: 'Học vấn & Kinh nghiệm', href: '#experience' },
-    { name: 'Liên hệ', href: '#contact' },
-  ];
-
   const cvUrl = `${import.meta.env.BASE_URL || '/'}CV_LeDucTai.docx`;
 
   return (
-    <header 
-      className={`fixed w-full top-0 z-50 transition-colors duration-200 ${
-        isScrolled ? 'bg-[#FCFBF8]/95 backdrop-blur-md border-b border-[#DDD9D0] py-3.5 shadow-sm' : 'bg-[#F7F5EF]/95 py-5'
+    <header
+      className={`fixed top-0 z-50 w-full transition-all duration-200 ${
+        isScrolled
+          ? 'border-b border-[#E3DCCF] bg-[#F5F1EA]/90 py-3 shadow-[0_8px_30px_rgba(23,23,23,0.04)] backdrop-blur-md'
+          : 'bg-transparent py-5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
-        <a href="#home" className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-[#171717] hover:text-[#A88A5A] transition-colors">
-          <span className="w-8 h-8 rounded-lg bg-[#A88A5A] flex items-center justify-center text-[#FCFBF8] font-black text-sm">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <a href="#home" className="flex items-center gap-2.5 text-base font-semibold tracking-tight text-[#171717] hover:text-[#A88A5A]">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#A88A5A] text-sm font-black text-white shadow-sm">
             T
           </span>
           <span>{personalInfo.name}</span>
         </a>
-        
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center space-x-6">
+
+        <nav className="hidden items-center gap-6 md:flex">
           {navLinks.map((link) => (
-            <a 
-              key={link.name} 
-              href={link.href} 
-              className="text-[#6F6B63] hover:text-[#171717] transition-colors text-sm font-medium"
-            >
+            <a key={link.name} href={link.href} className="text-sm text-[#5F5A52] hover:text-[#171717]">
               {link.name}
             </a>
           ))}
-          
-          <a 
-            href={cvUrl} 
+
+          <a
+            href={cvUrl}
             download="CV_LeDucTai.docx"
-            className="text-[#171717] hover:text-[#A88A5A] border border-[#DDD9D0] bg-[#FCFBF8] hover:bg-[#ECE8DE] text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors inline-flex items-center gap-1.5 shadow-2xs cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#E3DCCF] bg-[#FFFDF9] px-3 py-2 text-xs font-semibold text-[#171717] hover:border-[#A88A5A] hover:bg-[#F0E9DF]"
           >
             <Download size={14} />
             <span>Tải CV</span>
           </a>
 
-          <a 
-            href="#projects" 
-            className="bg-[#A88A5A] hover:bg-[#80683F] text-[#FCFBF8] text-xs font-semibold px-4 py-2 rounded-lg transition-colors inline-flex items-center gap-1.5 shadow-sm"
+          <a
+            href="#projects"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#A88A5A] px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[#7D6946]"
           >
-            <span>Xem Dự Án</span>
+            <span>Xem dự án</span>
             <ArrowUpRight size={14} />
           </a>
         </nav>
 
-        {/* Mobile menu button */}
-        <button 
+        <button
           aria-label="Toggle navigation"
-          className="md:hidden text-[#6F6B63] hover:text-[#171717] p-2 rounded-lg bg-[#FCFBF8] border border-[#DDD9D0]" 
+          className="rounded-xl border border-[#E3DCCF] bg-[#FFFDF9] p-2 text-[#5F5A52] md:hidden"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >
-          {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
         </button>
       </div>
 
-      {/* Mobile Nav */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#FCFBF8] border-b border-[#DDD9D0] p-4 flex flex-col space-y-3 shadow-lg">
-          {navLinks.map((link) => (
-            <a 
-              key={link.name} 
-              href={link.href} 
-              className="text-[#6F6B63] hover:text-[#171717] hover:bg-[#ECE8DE] px-3 py-2 rounded-lg transition-colors text-sm font-medium"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              {link.name}
-            </a>
-          ))}
-          
-          <div className="flex gap-2 pt-2">
-            <a 
-              href={cvUrl} 
-              download="CV_LeDucTai.docx"
-              className="flex-1 bg-[#FCFBF8] hover:bg-[#ECE8DE] border border-[#DDD9D0] text-[#171717] text-center text-sm font-semibold px-3 py-2.5 rounded-lg transition-colors flex items-center justify-center gap-1.5"
-            >
-              <Download size={15} />
-              <span>Tải CV</span>
-            </a>
-            <a 
-              href="#projects" 
-              className="flex-1 bg-[#A88A5A] hover:bg-[#80683F] text-[#FCFBF8] text-center text-sm font-semibold px-3 py-2.5 rounded-lg transition-colors flex items-center justify-center gap-1.5"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <span>Xem Dự Án</span>
-              <ArrowUpRight size={15} />
-            </a>
+        <div className="border-b border-[#E3DCCF] bg-[#FFFDF9] px-4 py-4 shadow-lg md:hidden">
+          <div className="flex flex-col gap-2">
+            {navLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                className="rounded-lg px-3 py-2 text-sm text-[#5F5A52] hover:bg-[#F0E9DF] hover:text-[#171717]"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {link.name}
+              </a>
+            ))}
+
+            <div className="mt-2 flex gap-2">
+              <a
+                href={cvUrl}
+                download="CV_LeDucTai.docx"
+                className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-[#E3DCCF] bg-[#FFFDF9] px-3 py-2.5 text-sm font-medium text-[#171717]"
+              >
+                <Download size={15} />
+                <span>Tải CV</span>
+              </a>
+              <a
+                href="#projects"
+                className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#A88A5A] px-3 py-2.5 text-sm font-medium text-white"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <span>Dự án</span>
+                <ArrowUpRight size={15} />
+              </a>
+            </div>
           </div>
         </div>
       )}

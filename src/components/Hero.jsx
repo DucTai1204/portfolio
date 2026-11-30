@@ -6,82 +6,93 @@ const Hero = () => {
   const cvUrl = `${import.meta.env.BASE_URL || '/'}CV_LeDucTai.docx`;
 
   return (
-    <section id="home" className="pt-32 pb-16 md:pt-40 md:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <div className="max-w-4xl">
-        {/* Clean Engineering Status Pill */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FCFBF8] border border-[#DDD9D0] text-[#A88A5A] text-xs font-semibold uppercase tracking-wider mb-6 shadow-2xs">
-          <Terminal size={14} className="text-[#A88A5A]" />
-          <span>Software Engineer — Cloud & Artificial Intelligence</span>
-        </div>
+    <section id="home" className="mx-auto max-w-6xl px-4 pb-16 pt-28 sm:px-6 lg:px-8 lg:pb-20 lg:pt-36">
+      <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+        <div>
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#E3DCCF] bg-[#FFFDF9] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A88A5A] shadow-sm">
+            <Terminal size={14} />
+            <span>Software Engineer · Cloud & AI</span>
+          </div>
 
-        {/* Hero Title */}
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6 text-[#171717] leading-tight tracking-tight">
-          Xin chào, tôi là <span className="text-[#A88A5A]">{personalInfo.name}</span>
-        </h1>
+          <h1 className="max-w-2xl text-4xl font-bold leading-[1.05] tracking-[-0.05em] text-[#171717] sm:text-5xl lg:text-6xl">
+            Xin chào, tôi là <span className="text-[#A88A5A]">{personalInfo.name}</span>
+          </h1>
 
-        {/* Roles & Competencies Badges */}
-        <div className="flex flex-wrap gap-2 mb-6">
-          {personalInfo.subtitles.map((sub, idx) => (
-            <span 
-              key={idx} 
-              className="bg-[#FCFBF8] text-[#6F6B63] border border-[#DDD9D0] px-3.5 py-1 rounded-lg text-xs sm:text-sm font-medium shadow-2xs"
+          <div className="mt-5 flex flex-wrap gap-2">
+            {personalInfo.subtitles.map((sub, idx) => (
+              <span
+                key={idx}
+                className="rounded-full border border-[#E3DCCF] bg-[#FFFDF9] px-3 py-1.5 text-xs font-medium text-[#5F5A52]"
+              >
+                {sub}
+              </span>
+            ))}
+          </div>
+
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5F5A52] sm:text-lg">
+            {personalInfo.bio} Tôi tập trung vào phát triển hệ thống web, kiến trúc cloud và các giải pháp AI thực tế để mang lại giá trị cho người dùng.
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="#projects"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#A88A5A] px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#7D6946]"
             >
-              {sub}
-            </span>
-          ))}
-        </div>
-
-        {/* Bio paragraph */}
-        <p className="text-base sm:text-lg text-[#6F6B63] mb-10 max-w-3xl leading-relaxed">
-          {personalInfo.bio} Dưới đây là các dự án tiêu biểu tôi đã nghiên cứu và phát triển, bao gồm các ứng dụng web full-stack, mô hình trí tuệ nhân tạo và kiến trúc hạ tầng điện toán đám mây.
-        </p>
-        
-        {/* Action Buttons */}
-        <div className="flex flex-wrap items-center gap-3.5 mb-14">
-          <a 
-            href="#projects" 
-            className="inline-flex items-center justify-center gap-2 bg-[#A88A5A] hover:bg-[#80683F] text-[#FCFBF8] px-6 py-3 rounded-xl font-semibold text-sm transition-all shadow-sm cursor-pointer"
-          >
-            <span>Khám Phá Dự Án</span>
-            <ArrowRight size={16} />
-          </a>
-          <a 
-            href={cvUrl}
-            download="CV_LeDucTai.docx"
-            className="inline-flex items-center justify-center gap-2 bg-[#FCFBF8] hover:bg-[#ECE8DE] border border-[#DDD9D0] text-[#171717] px-6 py-3 rounded-xl font-semibold text-sm transition-all shadow-2xs cursor-pointer"
-          >
-            <Download size={16} className="text-[#A88A5A]" />
-            <span>Tải CV (Word)</span>
-          </a>
-          <a 
-            href="#contact" 
-            className="inline-flex items-center justify-center gap-2 bg-transparent hover:bg-[#ECE8DE]/60 text-[#6F6B63] hover:text-[#171717] px-5 py-3 rounded-xl font-medium text-sm transition-all cursor-pointer"
-          >
-            <Mail size={16} />
-            <span>Liên Hệ</span>
-          </a>
-        </div>
-
-        {/* Refined Highlights & Stats Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          {personalInfo.highlights.map((item, idx) => (
-            <div 
-              key={idx} 
-              className="bg-[#FCFBF8] border border-[#DDD9D0] p-4 sm:p-5 rounded-xl flex flex-col justify-between shadow-2xs hover:border-[#A88A5A]/60 transition-colors"
+              <span>Khám phá dự án</span>
+              <ArrowRight size={16} />
+            </a>
+            <a
+              href={cvUrl}
+              download="CV_LeDucTai.docx"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E3DCCF] bg-[#FFFDF9] px-5 py-3 text-sm font-semibold text-[#171717] hover:bg-[#F0E9DF]"
             >
-              <div className="text-2xl sm:text-3xl font-bold text-[#171717] tracking-tight font-display">
-                {item.value}
-              </div>
-              <div className="mt-2">
-                <div className="text-xs sm:text-sm font-semibold text-[#171717] leading-snug">
-                  {item.label}
-                </div>
-                <div className="text-[11px] text-[#6F6B63] mt-0.5 leading-tight">
-                  {item.detail}
-                </div>
-              </div>
+              <Download size={16} className="text-[#A88A5A]" />
+              <span>Tải CV</span>
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-medium text-[#5F5A52] hover:bg-[#F0E9DF] hover:text-[#171717]"
+            >
+              <Mail size={16} />
+              <span>Liên hệ</span>
+            </a>
+          </div>
+        </div>
+
+        <div className="rounded-[28px] border border-[#E3DCCF] bg-[#FFFDF9] p-5 shadow-[0_20px_50px_rgba(23,23,23,0.04)] sm:p-6">
+          <div className="mb-6 flex items-center justify-between border-b border-[#E3DCCF] pb-4">
+            <div>
+              <p className="text-xs uppercase tracking-[0.16em] text-[#A88A5A]">Profile</p>
+              <h2 className="mt-1 text-2xl font-bold text-[#171717]">Tài</h2>
             </div>
-          ))}
+            <div className="rounded-full bg-[#F5F1EA] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7D6946]">
+              Available
+            </div>
+          </div>
+
+          <div className="space-y-4 text-sm text-[#5F5A52]">
+            <div className="flex items-center justify-between rounded-xl bg-[#F5F1EA] px-3 py-2.5">
+              <span>Focus</span>
+              <span className="font-semibold text-[#171717]">Web + Cloud + AI</span>
+            </div>
+            <div className="flex items-center justify-between rounded-xl bg-[#F5F1EA] px-3 py-2.5">
+              <span>School</span>
+              <span className="font-semibold text-[#171717]">BDU</span>
+            </div>
+            <div className="flex items-center justify-between rounded-xl bg-[#F5F1EA] px-3 py-2.5">
+              <span>GPA</span>
+              <span className="font-semibold text-[#171717]">3.34 / 4.0</span>
+            </div>
+          </div>
+
+          <div className="mt-6 grid grid-cols-2 gap-3">
+            {personalInfo.highlights.slice(0, 4).map((item, idx) => (
+              <div key={idx} className="rounded-2xl border border-[#E3DCCF] bg-[#F5F1EA] p-3">
+                <div className="text-2xl font-bold tracking-[-0.05em] text-[#171717]">{item.value}</div>
+                <div className="mt-1 text-[11px] font-medium text-[#5F5A52]">{item.label}</div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
