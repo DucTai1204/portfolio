@@ -191,6 +191,7 @@ export const projects = [
     englishTitle: 'Three-Tier Web Application on AWS',
     category: 'web-cloud',
     role: 'Backend & Cloud Engineer',
+    github: 'https://github.com/DucTai1204/aws-three-tier-s3',
     shortDescription: 'Triển khai ứng dụng web theo kiến trúc ba tầng tách biệt trên AWS: tầng trình bày nginx, tầng ứng dụng FastAPI và tầng dữ liệu RDS MySQL kèm lưu trữ đối tượng S3.',
     coverImage: getAsset('images/aws-three-tier/minh-chung-1-tao-vpc.png'),
     technologies: ['FastAPI', 'Python', 'Docker', 'nginx', 'AWS EC2', 'AWS RDS MySQL', 'AWS S3', 'VPC', 'IAM Role'],
