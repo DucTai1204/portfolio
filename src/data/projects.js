@@ -11,7 +11,7 @@ export const projects = [
     englishTitle: 'Edu-Cert Digital LMS & Blockchain Verification',
     category: 'web-cloud',
     role: 'Full-stack Developer & Cloud Architect',
-    github: 'https://github.com/DucTai1204/edu-cert-platform',
+    github: 'https://github.com/DucTai1204/cHuYen_dE_2',
     shortDescription: 'Hệ sinh thái học trực tuyến toàn diện theo kiến trúc Microservices, tích hợp giám sát thi bằng AI (Proctoring) và cấp phát chứng chỉ số định danh UUID chống giả mạo.',
     coverImage: getAsset('images/elearning/image60.jpg'),
     technologies: ['React', 'Node.js', 'Express', 'MySQL', 'Docker', 'AWS EC2', 'AWS RDS', 'AI Proctoring', 'JWT'],
@@ -59,7 +59,7 @@ export const projects = [
     englishTitle: 'Tech-Cart Electronics E-Commerce Platform',
     category: 'web-cloud',
     role: 'Backend & Database Engineer',
-    github: 'https://github.com/DucTai1204/tech-cart-ecommerce',
+    github: 'https://github.com/DucTai1204/web_dodientu_fe',
     shortDescription: 'Nền tảng thương mại điện tử chuyên sâu thiết bị công nghệ với giỏ hàng tối ưu, cơ sở dữ liệu quan hệ chuẩn 3NF và dashboard quản trị số liệu thời gian thực.',
     coverImage: getAsset('images/ecommerce/image65.jpg'),
     technologies: ['React', 'Node.js', 'Express', 'MySQL', 'AWS VPC', 'Tailwind CSS', 'RESTful API', 'Bcrypt', 'JWT'],
@@ -102,50 +102,39 @@ export const projects = [
     ]
   },
   {
-    id: 'face-recognition',
-    title: 'Hệ Thống Nhận Diện Khuôn Mặt Với MTCNN & Custom CNN',
-    englishTitle: 'Facial Recognition System with MTCNN & CNN',
-    category: 'ai-ml',
-    role: 'AI / Machine Learning Engineer',
-    github: 'https://github.com/DucTai1204/face-recognition-cnn',
-    shortDescription: 'Mô hình Deep Learning nhận diện khuôn mặt tự động với pipeline phát hiện MTCNN, kỹ thuật tăng cường dữ liệu và kiến trúc mạng CNN đạt độ chính xác 88.5%.',
-    coverImage: getAsset('images/face/image25.png'),
-    technologies: ['Python', 'TensorFlow', 'Keras', 'OpenCV', 'MTCNN', 'NumPy', 'Matplotlib', 'Scikit-Learn'],
-    problem: 'Bài toán nhận diện chính xác các cá nhân trong điều kiện ảnh chụp thực tế có độ biến thiên cao về góc nghiêng khuôn mặt, điều kiện ánh sáng thay đổi và số lượng dữ liệu ảnh huấn luyện ban đầu có giới hạn.',
-    approach: 'Xây dựng pipeline thị giác máy tính chuyên sâu: (1) Ứng dụng MTCNN (Multi-task Cascaded Convolutional Networks) với 3 mạng P-Net, R-Net, O-Net để tự động phát hiện các điểm mốc (landmarks) mắt, mũi, miệng, căn chỉnh góc xoay và cắt chuẩn kích thước khuôn mặt 160x160. (2) Áp dụng kỹ thuật Data Augmentation (xoay góc ±15 độ, lật ngang, cân bằng độ sáng histogram) để nhân rộng tập dữ liệu và chống hiện tượng Overfitting. (3) Thiết kế kiến trúc Custom CNN đa tầng tích hợp các khối Conv2D, Batch Normalization, Max Pooling, Dropout (0.5) và hàm kích hoạt Softmax ở tầng phân loại cuối.',
-    myRole: 'Thực hiện độc lập toàn bộ quy trình: thu thập & tiền xử lý dữ liệu ảnh, xây dựng kiến trúc mạng nơ-ron bằng TensorFlow/Keras, tối ưu hàm mất mát Categorical Crossentropy, tinh chỉnh bộ tối ưu Adam và đánh giá mô hình.',
-    result: 'Mô hình hội tụ xuất sắc sau 50 epochs, đạt độ chính xác phân loại 88.5% trên tập dữ liệu kiểm thử (test set) độc lập, thời gian suy luận (inference) cực nhanh dưới 50ms/khung hình đáp ứng ứng dụng thời gian thực.',
-    lessons: 'Làm chủ quy trình xây dựng mô hình Deep Learning từ đầu, xử lý các thách thức của tập dữ liệu nhỏ và tối ưu hóa siêu tham số mô hình.',
+    id: 'agri-trace',
+    title: 'Hệ Thống Truy Xuất Nguồn Gốc Nông Sản Với Blockchain',
+    englishTitle: 'Agri-Trace: Blockchain-based Supply Chain Tracking',
+    category: 'blockchain',
+    role: 'Blockchain & Frontend Developer',
+    shortDescription: 'Giải pháp truy xuất minh bạch nguồn gốc chuỗi cung ứng nông sản theo lô hàng, sử dụng Hợp đồng thông minh (Smart Contract) và mã QR cho người tiêu dùng.',
+    coverImage: getAsset('images/blockchain/image17.png'),
+    technologies: ['Blockchain', 'Smart Contracts', 'Web3.js', 'React', 'Node.js', 'QR Code Generator'],
+    problem: 'Chuỗi cung ứng nông sản truyền thống phụ thuộc vào cơ sở dữ liệu tập trung dễ bị can thiệp sửa đổi dữ liệu xuất xứ, gây mất niềm tin của người tiêu dùng và khó khăn trong kiểm soát an toàn thực phẩm.',
+    approach: 'Ứng dụng công nghệ sổ cái phân tán Blockchain để ghi nhận bất biến các sự kiện trong vòng đời nông sản (Gieo giống -> Chăm sóc -> Thu hoạch -> Đóng gói kiểm định -> Vận chuyển -> Phân phối). Xây dựng Smart Contract kiểm soát quyền ghi dữ liệu của từng bên tham gia và tự động sinh mã QR động cho từng lô hàng (Batch ID) để người dùng tra cứu toàn bộ hành trình bằng camera điện thoại.',
+    myRole: 'Xây dựng giao diện web tra cứu tương tác, tích hợp thư viện Web3.js kết nối Smart Contract và phát triển mô-đun sinh mã QR định danh lô hàng.',
+    result: 'Xây dựng thành công bản thử nghiệm chứng minh tính minh bạch 100%, bảo toàn vẹn dữ liệu xuất xứ nông sản và cung cấp giao diện tra cứu tức thì dưới 1 giây.',
+    lessons: 'Hiểu rõ nguyên lý bất biến và phân tán của Blockchain, tối ưu luồng dữ liệu giữa Web truyền thống và mạng lưới Web3.',
     gallery: [
       { 
-        img: getAsset('images/face/image25.png'), 
-        title: 'Kết quả Nhận diện & Phân loại Khuôn mặt', 
-        caption: 'Mô hình nhận diện chính xác cá nhân cùng độ tin cậy xác suất (Probability Score).' 
+        img: getAsset('images/blockchain/image17.png'), 
+        title: 'Giao diện Chi tiết Lô Nông sản & Mốc Truy xuất', 
+        caption: 'Hiển thị dòng thời gian thu hoạch, kiểm định chất lượng và đơn vị vận chuyển.' 
       },
       { 
-        img: getAsset('images/face/image29.png'), 
-        title: 'Biểu đồ Huấn luyện Mô hình (Accuracy & Loss Curve)', 
-        caption: 'Quá trình huấn luyện qua các Epoch chứng minh mô hình hội tụ tốt và không bị overfit.' 
+        img: getAsset('images/blockchain/image16.png'), 
+        title: 'Sơ đồ Chuỗi Cung ứng & Luồng Dữ liệu Khối', 
+        caption: 'Mô hình kết nối các bên tham gia: Nhà vườn, Đơn vị vận chuyển, Siêu thị và Người tiêu dùng.' 
       },
       { 
-        img: getAsset('images/face/image31.png'), 
-        title: 'Pipeline Tiền xử lý & Cắt mặt bằng MTCNN', 
-        caption: 'Phát hiện vị trí mắt, mũi, miệng và trích xuất khuôn mặt chuẩn hóa từ ảnh gốc.' 
+        img: getAsset('images/blockchain/image15.png'), 
+        title: 'Mô-đun Tạo Mã QR Theo Từng Lô Hàng', 
+        caption: 'Cơ chế gắn mã QR tương ứng mã Hash Blockchain duy nhất cho từng gói sản phẩm.' 
       },
       { 
-        img: getAsset('images/face/image8.png'), 
-        title: 'Kiến trúc Mạng Nơ-ron Tích chập (CNN Architecture)', 
-        caption: 'Sơ đồ các lớp Convolution, Pooling, Dense và hàm kích hoạt ReLU/Softmax.' 
-      },
-      { 
-        img: getAsset('images/face/image7.png'), 
-        title: 'Bộ Dữ liệu Huấn luyện & Data Augmentation', 
-        caption: 'Các biến thể ảnh được tạo tự động để gia tăng độ mạnh mẽ của bộ phân loại.' 
-      },
-      { 
-        img: getAsset('images/face/image4.png'), 
-        title: 'Ma trận Nhầm lẫn (Confusion Matrix Evaluation)', 
-        caption: 'Đánh giá chi tiết Precision, Recall và F1-Score cho từng lớp đối tượng.' 
+        img: getAsset('images/blockchain/image2.png'), 
+        title: 'Kiến trúc Hệ thống Phân tán Smart Contract', 
+        caption: 'Cấu trúc các hợp đồng thông minh đảm bảo tính toàn vẹn và bất biến của dữ liệu nông sản.' 
       }
     ]
   },
@@ -155,7 +144,6 @@ export const projects = [
     englishTitle: 'AWS Multi-VPC Network Architecture & Peering',
     category: 'web-cloud',
     role: 'Cloud Infrastructure Engineer',
-    github: 'https://github.com/DucTai1204/aws-multivpc-infrastructure',
     shortDescription: 'Thiết kế, định tuyến và cấu hình hạ tầng mạng đa vùng AWS với 3 VPC độc lập liên kết Peering / Transit Gateway, máy chủ EC2 Windows Server và chính sách bảo mật đa tầng.',
     coverImage: getAsset('images/cloud/image6.png'),
     technologies: ['AWS VPC', 'VPC Peering', 'Transit Gateway', 'Route Tables', 'Internet Gateway', 'EC2 Windows Server', 'Security Groups', 'IIS Web Server', 'PowerShell'],
@@ -198,40 +186,50 @@ export const projects = [
     ]
   },
   {
-    id: 'agri-trace',
-    title: 'Hệ Thống Truy Xuất Nguồn Gốc Nông Sản Với Blockchain',
-    englishTitle: 'Agri-Trace: Blockchain-based Supply Chain Tracking',
-    category: 'blockchain',
-    role: 'Blockchain & Frontend Developer',
-    github: 'https://github.com/DucTai1204/agri-trace-blockchain',
-    shortDescription: 'Giải pháp truy xuất minh bạch nguồn gốc chuỗi cung ứng nông sản theo lô hàng, sử dụng Hợp đồng thông minh (Smart Contract) và mã QR cho người tiêu dùng.',
-    coverImage: getAsset('images/blockchain/image17.png'),
-    technologies: ['Blockchain', 'Smart Contracts', 'Web3.js', 'React', 'Node.js', 'QR Code Generator'],
-    problem: 'Chuỗi cung ứng nông sản truyền thống phụ thuộc vào cơ sở dữ liệu tập trung dễ bị can thiệp sửa đổi dữ liệu xuất xứ, gây mất niềm tin của người tiêu dùng và khó khăn trong kiểm soát an toàn thực phẩm.',
-    approach: 'Ứng dụng công nghệ sổ cái phân tán Blockchain để ghi nhận bất biến các sự kiện trong vòng đời nông sản (Gieo giống -> Chăm sóc -> Thu hoạch -> Đóng gói kiểm định -> Vận chuyển -> Phân phối). Xây dựng Smart Contract kiểm soát quyền ghi dữ liệu của từng bên tham gia và tự động sinh mã QR động cho từng lô hàng (Batch ID) để người dùng tra cứu toàn bộ hành trình bằng camera điện thoại.',
-    myRole: 'Xây dựng giao diện web tra cứu tương tác, tích hợp thư viện Web3.js kết nối Smart Contract và phát triển mô-đun sinh mã QR định danh lô hàng.',
-    result: 'Xây dựng thành công bản thử nghiệm chứng minh tính minh bạch 100%, bảo toàn vẹn dữ liệu xuất xứ nông sản và cung cấp giao diện tra cứu tức thì dưới 1 giây.',
-    lessons: 'Hiểu rõ nguyên lý bất biến và phân tán của Blockchain, tối ưu luồng dữ liệu giữa Web truyền thống và mạng lưới Web3.',
+    id: 'face-recognition',
+    title: 'Hệ Thống Nhận Diện Khuôn Mặt Với MTCNN & Custom CNN',
+    englishTitle: 'Facial Recognition System with MTCNN & CNN',
+    category: 'ai-ml',
+    role: 'AI / Machine Learning Engineer',
+    github: 'https://github.com/DucTai1204/face-recognition',
+    shortDescription: 'Mô hình Deep Learning nhận diện khuôn mặt tự động với pipeline phát hiện MTCNN, kỹ thuật tăng cường dữ liệu và kiến trúc mạng CNN đạt độ chính xác 88.5%.',
+    coverImage: getAsset('images/face/image25.png'),
+    technologies: ['Python', 'TensorFlow', 'Keras', 'OpenCV', 'MTCNN', 'NumPy', 'Matplotlib', 'Scikit-Learn'],
+    problem: 'Bài toán nhận diện chính xác các cá nhân trong điều kiện ảnh chụp thực tế có độ biến thiên cao về góc nghiêng khuôn mặt, điều kiện ánh sáng thay đổi và số lượng dữ liệu ảnh huấn luyện ban đầu có giới hạn.',
+    approach: 'Xây dựng pipeline thị giác máy tính chuyên sâu: (1) Ứng dụng MTCNN (Multi-task Cascaded Convolutional Networks) với 3 mạng P-Net, R-Net, O-Net để tự động phát hiện các điểm mốc (landmarks) mắt, mũi, miệng, căn chỉnh góc xoay và cắt chuẩn kích thước khuôn mặt 160x160. (2) Áp dụng kỹ thuật Data Augmentation (xoay góc ±15 độ, lật ngang, cân bằng độ sáng histogram) để nhân rộng tập dữ liệu và chống hiện tượng Overfitting. (3) Thiết kế kiến trúc Custom CNN đa tầng tích hợp các khối Conv2D, Batch Normalization, Max Pooling, Dropout (0.5) và hàm kích hoạt Softmax ở tầng phân loại cuối.',
+    myRole: 'Thực hiện độc lập toàn bộ quy trình: thu thập & tiền xử lý dữ liệu ảnh, xây dựng kiến trúc mạng nơ-ron bằng TensorFlow/Keras, tối ưu hàm mất mát Categorical Crossentropy, tinh chỉnh bộ tối ưu Adam và đánh giá mô hình.',
+    result: 'Mô hình hội tụ xuất sắc sau 50 epochs, đạt độ chính xác phân loại 88.5% trên tập dữ liệu kiểm thử (test set) độc lập, thời gian suy luận (inference) cực nhanh dưới 50ms/khung hình đáp ứng ứng dụng thời gian thực.',
+    lessons: 'Làm chủ quy trình xây dựng mô hình Deep Learning từ đầu, xử lý các thách thức của tập dữ liệu nhỏ và tối ưu hóa siêu tham số mô hình.',
     gallery: [
       { 
-        img: getAsset('images/blockchain/image17.png'), 
-        title: 'Giao diện Chi tiết Lô Nông sản & Mốc Truy xuất', 
-        caption: 'Hiển thị dòng thời gian thu hoạch, kiểm định chất lượng và đơn vị vận chuyển.' 
+        img: getAsset('images/face/image25.png'), 
+        title: 'Kết quả Nhận diện & Phân loại Khuôn mặt', 
+        caption: 'Mô hình nhận diện chính xác cá nhân cùng độ tin cậy xác suất (Probability Score).' 
       },
       { 
-        img: getAsset('images/blockchain/image16.png'), 
-        title: 'Sơ đồ Chuỗi Cung ứng & Luồng Dữ liệu Khối', 
-        caption: 'Mô hình kết nối các bên tham gia: Nhà vườn, Đơn vị vận chuyển, Siêu thị và Người tiêu dùng.' 
+        img: getAsset('images/face/image29.png'), 
+        title: 'Biểu đồ Huấn luyện Mô hình (Accuracy & Loss Curve)', 
+        caption: 'Quá trình huấn luyện qua các Epoch chứng minh mô hình hội tụ tốt và không bị overfit.' 
       },
       { 
-        img: getAsset('images/blockchain/image15.png'), 
-        title: 'Mô-đun Tạo Mã QR Theo Từng Lô Hàng', 
-        caption: 'Cơ chế gắn mã QR tương ứng mã Hash Blockchain duy nhất cho từng gói sản phẩm.' 
+        img: getAsset('images/face/image31.png'), 
+        title: 'Pipeline Tiền xử lý & Cắt mặt bằng MTCNN', 
+        caption: 'Phát hiện vị trí mắt, mũi, miệng và trích xuất khuôn mặt chuẩn hóa từ ảnh gốc.' 
       },
       { 
-        img: getAsset('images/blockchain/image2.png'), 
-        title: 'Kiến trúc Hệ thống Phân tán Smart Contract', 
-        caption: 'Cấu trúc các hợp đồng thông minh đảm bảo tính toàn vẹn và bất biến của dữ liệu nông sản.' 
+        img: getAsset('images/face/image8.png'), 
+        title: 'Kiến trúc Mạng Nơ-ron Tích chập (CNN Architecture)', 
+        caption: 'Sơ đồ các lớp Convolution, Pooling, Dense và hàm kích hoạt ReLU/Softmax.' 
+      },
+      { 
+        img: getAsset('images/face/image7.png'), 
+        title: 'Bộ Dữ liệu Huấn luyện & Data Augmentation', 
+        caption: 'Các biến thể ảnh được tạo tự động để gia tăng độ mạnh mẽ của bộ phân loại.' 
+      },
+      { 
+        img: getAsset('images/face/image4.png'), 
+        title: 'Ma trận Nhầm lẫn (Confusion Matrix Evaluation)', 
+        caption: 'Đánh giá chi tiết Precision, Recall và F1-Score cho từng lớp đối tượng.' 
       }
     ]
   },
@@ -241,7 +239,6 @@ export const projects = [
     englishTitle: 'Secondary School LMS - Human Computer Interaction UI/UX',
     category: 'ui-ux',
     role: 'UI/UX Researcher & Product Designer',
-    github: 'https://github.com/DucTai1204/thcs-lms-ui-ux',
     shortDescription: 'Nghiên cứu tương tác người - máy (HCI) và thiết kế hệ thống quản lý học tập trường THCS với sổ điểm điện tử, điểm danh thông minh và trải nghiệm người dùng tối ưu.',
     coverImage: getAsset('images/thcs/image3.jpeg'),
     technologies: ['HCI Principles', 'UI/UX Design', 'Wireframing', 'User Flow', 'Figma', 'Usability Testing'],
