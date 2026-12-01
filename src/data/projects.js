@@ -186,50 +186,49 @@ export const projects = [
     ]
   },
   {
-    id: 'face-recognition',
-    title: 'Hệ Thống Nhận Diện Khuôn Mặt Với MTCNN & Custom CNN',
-    englishTitle: 'Facial Recognition System with MTCNN & CNN',
-    category: 'ai-ml',
-    role: 'AI / Machine Learning Engineer',
-    github: 'https://github.com/DucTai1204/face-recognition',
-    shortDescription: 'Mô hình Deep Learning nhận diện khuôn mặt tự động với pipeline phát hiện MTCNN, kỹ thuật tăng cường dữ liệu và kiến trúc mạng CNN đạt độ chính xác 88.5%.',
-    coverImage: getAsset('images/face/image25.png'),
-    technologies: ['Python', 'TensorFlow', 'Keras', 'OpenCV', 'MTCNN', 'NumPy', 'Matplotlib', 'Scikit-Learn'],
-    problem: 'Bài toán nhận diện chính xác các cá nhân trong điều kiện ảnh chụp thực tế có độ biến thiên cao về góc nghiêng khuôn mặt, điều kiện ánh sáng thay đổi và số lượng dữ liệu ảnh huấn luyện ban đầu có giới hạn.',
-    approach: 'Xây dựng pipeline thị giác máy tính chuyên sâu: (1) Ứng dụng MTCNN (Multi-task Cascaded Convolutional Networks) với 3 mạng P-Net, R-Net, O-Net để tự động phát hiện các điểm mốc (landmarks) mắt, mũi, miệng, căn chỉnh góc xoay và cắt chuẩn kích thước khuôn mặt 160x160. (2) Áp dụng kỹ thuật Data Augmentation (xoay góc ±15 độ, lật ngang, cân bằng độ sáng histogram) để nhân rộng tập dữ liệu và chống hiện tượng Overfitting. (3) Thiết kế kiến trúc Custom CNN đa tầng tích hợp các khối Conv2D, Batch Normalization, Max Pooling, Dropout (0.5) và hàm kích hoạt Softmax ở tầng phân loại cuối.',
-    myRole: 'Thực hiện độc lập toàn bộ quy trình: thu thập & tiền xử lý dữ liệu ảnh, xây dựng kiến trúc mạng nơ-ron bằng TensorFlow/Keras, tối ưu hàm mất mát Categorical Crossentropy, tinh chỉnh bộ tối ưu Adam và đánh giá mô hình.',
-    result: 'Mô hình hội tụ xuất sắc sau 50 epochs, đạt độ chính xác phân loại 88.5% trên tập dữ liệu kiểm thử (test set) độc lập, thời gian suy luận (inference) cực nhanh dưới 50ms/khung hình đáp ứng ứng dụng thời gian thực.',
-    lessons: 'Làm chủ quy trình xây dựng mô hình Deep Learning từ đầu, xử lý các thách thức của tập dữ liệu nhỏ và tối ưu hóa siêu tham số mô hình.',
+    id: 'aws-three-tier',
+    title: 'Ứng Dụng Ba Tầng Trên AWS: EC2, RDS & S3',
+    englishTitle: 'Three-Tier Web Application on AWS',
+    category: 'web-cloud',
+    role: 'Backend & Cloud Engineer',
+    shortDescription: 'Triển khai ứng dụng web theo kiến trúc ba tầng tách biệt trên AWS: tầng trình bày nginx, tầng ứng dụng FastAPI và tầng dữ liệu RDS MySQL kèm lưu trữ đối tượng S3.',
+    coverImage: getAsset('images/aws-three-tier/minh-chung-1-tao-vpc.png'),
+    technologies: ['FastAPI', 'Python', 'Docker', 'nginx', 'AWS EC2', 'AWS RDS MySQL', 'AWS S3', 'VPC', 'IAM Role'],
+    problem: 'Một ứng dụng web đặt chung mọi thành phần trên một máy chủ sẽ phơi cơ sở dữ liệu ra Internet và không thể mở rộng từng tầng độc lập. Bài toán đặt ra là tách ứng dụng thành các tầng riêng biệt, giới hạn đường đi của lưu lượng giữa chúng và loại bỏ hoàn toàn việc nhúng cứng thông tin đăng nhập trong mã nguồn.',
+    approach: 'Quy hoạch VPC với public subnet cho tầng trình bày và private subnet cho tầng ứng dụng cùng cơ sở dữ liệu. Áp dụng Security Group theo chuỗi: SG của backend chỉ chấp nhận lưu lượng đến từ SG của frontend, SG của RDS chỉ chấp nhận từ SG backend, không tầng nào bên trong mở ra 0.0.0.0/0. Backend đọc toàn bộ cấu hình từ biến môi trường và truy cập S3 bằng IAM Role gắn trực tiếp vào EC2 thay vì access key tĩnh. Cả hai tầng được đóng gói Docker kèm docker-compose để tái lập môi trường ở local.',
+    myRole: 'Thiết kế sơ đồ mạng và phân tầng, viết REST API FastAPI xử lý upload ảnh lên S3, cấu hình RDS MySQL trong private subnet, thiết lập chuỗi Security Group và viết script backend-url.sh sinh cấu hình endpoint cho frontend lúc khởi động container.',
+    result: 'Hệ thống chạy ổn định với cơ sở dữ liệu hoàn toàn không truy cập được từ Internet. Đổi địa chỉ backend không cần build lại image nhờ script cấu hình lúc khởi động. Không có thông tin đăng nhập nào nằm trong mã nguồn hay lịch sử Git.',
+    lessons: 'Hiểu rõ cách Security Group tham chiếu lẫn nhau tạo nên ranh giới tin cậy giữa các tầng, và vì sao IAM Role luôn an toàn hơn access key tĩnh trong môi trường vận hành.',
     gallery: [
       { 
-        img: getAsset('images/face/image25.png'), 
-        title: 'Kết quả Nhận diện & Phân loại Khuôn mặt', 
-        caption: 'Mô hình nhận diện chính xác cá nhân cùng độ tin cậy xác suất (Probability Score).' 
+        img: getAsset('images/aws-three-tier/minh-chung-1-tao-vpc.png'), 
+        title: 'Quy hoạch VPC & Dải Địa chỉ CIDR', 
+        caption: 'Phân tách public subnet cho tầng trình bày và private subnet cho tầng ứng dụng, cơ sở dữ liệu.' 
       },
       { 
-        img: getAsset('images/face/image29.png'), 
-        title: 'Biểu đồ Huấn luyện Mô hình (Accuracy & Loss Curve)', 
-        caption: 'Quá trình huấn luyện qua các Epoch chứng minh mô hình hội tụ tốt và không bị overfit.' 
+        img: getAsset('images/aws-three-tier/minh-chung-6-security-group.png'), 
+        title: 'Chuỗi Security Group Giữa Các Tầng', 
+        caption: 'SG backend chỉ nhận từ SG frontend, SG của RDS chỉ nhận từ SG backend - không mở công khai.' 
       },
       { 
-        img: getAsset('images/face/image31.png'), 
-        title: 'Pipeline Tiền xử lý & Cắt mặt bằng MTCNN', 
-        caption: 'Phát hiện vị trí mắt, mũi, miệng và trích xuất khuôn mặt chuẩn hóa từ ảnh gốc.' 
+        img: getAsset('images/aws-three-tier/minh-chung-3-ec2-backend.png'), 
+        title: 'EC2 Tầng Ứng dụng Chạy FastAPI', 
+        caption: 'Container backend trong private subnet, không có đường ra Internet trực tiếp.' 
       },
       { 
-        img: getAsset('images/face/image8.png'), 
-        title: 'Kiến trúc Mạng Nơ-ron Tích chập (CNN Architecture)', 
-        caption: 'Sơ đồ các lớp Convolution, Pooling, Dense và hàm kích hoạt ReLU/Softmax.' 
+        img: getAsset('images/aws-three-tier/minh-chung-4-rds-mysql.png'), 
+        title: 'RDS MySQL Trong Private Subnet', 
+        caption: 'Tầng dữ liệu cô lập hoàn toàn, chỉ tiếp nhận kết nối từ tầng ứng dụng.' 
       },
       { 
-        img: getAsset('images/face/image7.png'), 
-        title: 'Bộ Dữ liệu Huấn luyện & Data Augmentation', 
-        caption: 'Các biến thể ảnh được tạo tự động để gia tăng độ mạnh mẽ của bộ phân loại.' 
+        img: getAsset('images/aws-three-tier/minh-chung-5-s3-bucket.png'), 
+        title: 'S3 Bucket Lưu Trữ Tệp Người Dùng', 
+        caption: 'Backend truy cập bằng IAM Role gắn vào EC2, không dùng access key tĩnh.' 
       },
       { 
-        img: getAsset('images/face/image4.png'), 
-        title: 'Ma trận Nhầm lẫn (Confusion Matrix Evaluation)', 
-        caption: 'Đánh giá chi tiết Precision, Recall và F1-Score cho từng lớp đối tượng.' 
+        img: getAsset('images/aws-three-tier/minh-chung-7-kiem-thu.png'), 
+        title: 'Kiểm thử Thông tuyến Toàn Hệ thống', 
+        caption: 'Xác nhận luồng đi từ trình duyệt qua nginx, FastAPI, tới RDS và S3 hoạt động đúng.' 
       }
     ]
   },
@@ -279,6 +278,54 @@ export const projects = [
         caption: 'Kiến trúc luồng điều hướng giúp tối ưu hóa thao tác người dùng không bị nhầm lẫn.' 
       }
     ]
+  },
+  {
+    id: 'face-recognition',
+    title: 'Hệ Thống Nhận Diện Khuôn Mặt Với MTCNN & Custom CNN',
+    englishTitle: 'Facial Recognition System with MTCNN & CNN',
+    category: 'ai-ml',
+    role: 'AI / Machine Learning Engineer',
+    github: 'https://github.com/DucTai1204/face-recognition',
+    shortDescription: 'Mô hình Deep Learning nhận diện khuôn mặt tự động với pipeline phát hiện MTCNN, kỹ thuật tăng cường dữ liệu và kiến trúc mạng CNN đạt độ chính xác 88.5%.',
+    coverImage: getAsset('images/face/image25.png'),
+    technologies: ['Python', 'TensorFlow', 'Keras', 'OpenCV', 'MTCNN', 'NumPy', 'Matplotlib', 'Scikit-Learn'],
+    problem: 'Bài toán nhận diện chính xác các cá nhân trong điều kiện ảnh chụp thực tế có độ biến thiên cao về góc nghiêng khuôn mặt, điều kiện ánh sáng thay đổi và số lượng dữ liệu ảnh huấn luyện ban đầu có giới hạn.',
+    approach: 'Xây dựng pipeline thị giác máy tính chuyên sâu: (1) Ứng dụng MTCNN (Multi-task Cascaded Convolutional Networks) với 3 mạng P-Net, R-Net, O-Net để tự động phát hiện các điểm mốc (landmarks) mắt, mũi, miệng, căn chỉnh góc xoay và cắt chuẩn kích thước khuôn mặt 160x160. (2) Áp dụng kỹ thuật Data Augmentation (xoay góc ±15 độ, lật ngang, cân bằng độ sáng histogram) để nhân rộng tập dữ liệu và chống hiện tượng Overfitting. (3) Thiết kế kiến trúc Custom CNN đa tầng tích hợp các khối Conv2D, Batch Normalization, Max Pooling, Dropout (0.5) và hàm kích hoạt Softmax ở tầng phân loại cuối.',
+    myRole: 'Thực hiện độc lập toàn bộ quy trình: thu thập & tiền xử lý dữ liệu ảnh, xây dựng kiến trúc mạng nơ-ron bằng TensorFlow/Keras, tối ưu hàm mất mát Categorical Crossentropy, tinh chỉnh bộ tối ưu Adam và đánh giá mô hình.',
+    result: 'Mô hình hội tụ xuất sắc sau 50 epochs, đạt độ chính xác phân loại 88.5% trên tập dữ liệu kiểm thử (test set) độc lập, thời gian suy luận (inference) cực nhanh dưới 50ms/khung hình đáp ứng ứng dụng thời gian thực.',
+    lessons: 'Làm chủ quy trình xây dựng mô hình Deep Learning từ đầu, xử lý các thách thức của tập dữ liệu nhỏ và tối ưu hóa siêu tham số mô hình.',
+    gallery: [
+      { 
+        img: getAsset('images/face/image25.png'), 
+        title: 'Kết quả Nhận diện & Phân loại Khuôn mặt', 
+        caption: 'Mô hình nhận diện chính xác cá nhân cùng độ tin cậy xác suất (Probability Score).' 
+      },
+      { 
+        img: getAsset('images/face/image29.png'), 
+        title: 'Biểu đồ Huấn luyện Mô hình (Accuracy & Loss Curve)', 
+        caption: 'Quá trình huấn luyện qua các Epoch chứng minh mô hình hội tụ tốt và không bị overfit.' 
+      },
+      { 
+        img: getAsset('images/face/image31.png'), 
+        title: 'Pipeline Tiền xử lý & Cắt mặt bằng MTCNN', 
+        caption: 'Phát hiện vị trí mắt, mũi, miệng và trích xuất khuôn mặt chuẩn hóa từ ảnh gốc.' 
+      },
+      { 
+        img: getAsset('images/face/image8.png'), 
+        title: 'Kiến trúc Mạng Nơ-ron Tích chập (CNN Architecture)', 
+        caption: 'Sơ đồ các lớp Convolution, Pooling, Dense và hàm kích hoạt ReLU/Softmax.' 
+      },
+      { 
+        img: getAsset('images/face/image7.png'), 
+        title: 'Bộ Dữ liệu Huấn luyện & Data Augmentation', 
+        caption: 'Các biến thể ảnh được tạo tự động để gia tăng độ mạnh mẽ của bộ phân loại.' 
+      },
+      { 
+        img: getAsset('images/face/image4.png'), 
+        title: 'Ma trận Nhầm lẫn (Confusion Matrix Evaluation)', 
+        caption: 'Đánh giá chi tiết Precision, Recall và F1-Score cho từng lớp đối tượng.' 
+      }
+    ]
   }
 ];
 
@@ -286,11 +333,11 @@ export const personalInfo = {
   name: 'Lê Đức Tài',
   title: 'Software Engineer',
   subtitles: [
-    'Cloud Computing & Architecture (AWS)',
     'Full-Stack Web Development (React / Node / SQL)',
+    'Cloud Computing & Architecture (AWS)',
     'Applied AI & Machine Learning'
   ],
-  bio: 'Kỹ sư phần mềm với thế mạnh phát triển hệ thống web quy mô, ứng dụng trí tuệ nhân tạo (Deep Learning & Computer Vision) và thiết kế hạ tầng điện toán đám mây an toàn, hiệu năng cao.',
+  bio: 'Kỹ sư phần mềm với thế mạnh phát triển hệ thống web quy mô và thiết kế hạ tầng điện toán đám mây an toàn, hiệu năng cao, bên cạnh đó ứng dụng trí tuệ nhân tạo vào các bài toán thực tế.',
   education: {
     school: 'Trường Đại học Bình Dương',
     faculty: 'Khoa Công nghệ Thông tin, Robot và Trí tuệ Nhân tạo',
@@ -301,8 +348,8 @@ export const personalInfo = {
     rank: 'Loại Giỏi'
   },
   highlights: [
-    { value: '06+', label: 'Dự Án Hoàn Thiện', detail: 'Web, AI & Blockchain' },
-    { value: '88.5%', label: 'Độ Chính Xác CNN', detail: 'Nhận diện khuôn mặt' },
+    { value: '07+', label: 'Dự Án Hoàn Thiện', detail: 'Web, Cloud & Blockchain' },
+    { value: '03 Tầng', label: 'Kiến Trúc Ứng Dụng', detail: 'EC2, RDS MySQL & S3 trên AWS' },
     { value: '03 VPC', label: 'Hạ Tầng AWS Cloud', detail: 'Peering & Transit Gateway' },
     { value: 'GPA 3.34', label: 'Thành Tích Học Tập', detail: '8.07/10 (Loại Giỏi)' }
   ],

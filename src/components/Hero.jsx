@@ -11,7 +11,7 @@ const Hero = () => {
         <div>
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#E3DCCF] bg-[#FFFDF9] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A88A5A] shadow-sm">
             <Terminal size={14} />
-            <span>Software Engineer · Cloud & AI</span>
+            <span>Software Engineer · Web & Cloud</span>
           </div>
 
           <h1 className="max-w-2xl text-4xl font-bold leading-[1.05] tracking-[-0.05em] text-[#171717] sm:text-5xl lg:text-6xl">
@@ -30,7 +30,7 @@ const Hero = () => {
           </div>
 
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5F5A52] sm:text-lg">
-            {personalInfo.bio} Tôi tập trung vào phát triển hệ thống web, kiến trúc cloud và các giải pháp AI thực tế để mang lại giá trị cho người dùng.
+            {personalInfo.bio} Tôi tập trung vào phát triển hệ thống web và backend, kiến trúc cloud, bên cạnh đó ứng dụng AI vào những bài toán cụ thể.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -73,7 +73,7 @@ const Hero = () => {
           <div className="space-y-4 text-sm text-[#5F5A52]">
             <div className="flex items-center justify-between rounded-xl bg-[#F5F1EA] px-3 py-2.5">
               <span>Focus</span>
-              <span className="font-semibold text-[#171717]">Web + Cloud + AI</span>
+              <span className="font-semibold text-[#171717]">Web + Backend + Cloud</span>
             </div>
             <div className="flex items-center justify-between rounded-xl bg-[#F5F1EA] px-3 py-2.5">
               <span>School</span>

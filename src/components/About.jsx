@@ -24,7 +24,7 @@ const About = () => {
             Với GPA <strong className="text-[#171717]">{personalInfo.education.gpa4}</strong> và xếp loại <strong className="text-[#171717]">{personalInfo.education.rank}</strong>, tôi luôn tìm cách kết hợp nền tảng học thuật với thực chiến qua các dự án thực tế.
           </p>
           <p>
-            Tôi tập trung vào phát triển hệ thống web, hạ tầng AWS và AI ứng dụng, với mục tiêu xây dựng sản phẩm bền vững, dễ mở rộng và có giá trị thực tiễn.
+            Tôi tập trung vào phát triển hệ thống web, backend và hạ tầng AWS, cùng một số bài toán AI ứng dụng, với mục tiêu xây dựng sản phẩm bền vững, dễ mở rộng và có giá trị thực tiễn.
           </p>
 
           <div className="rounded-2xl border border-[#E3DCCF] bg-[#FFFDF9] p-5">

@@ -3,24 +3,6 @@ import { Cloud, Code, Database, Brain, Cpu, Check } from 'lucide-react';
 
 const skillGroups = [
   {
-    id: 'cloud',
-    title: 'Cloud & Infrastructure',
-    icon: Cloud,
-    badge: 'AWS',
-    description: 'Thiết kế hạ tầng an toàn, mở rộng và dễ quản lý trên nền tảng AWS.',
-    tools: ['AWS VPC', 'EC2', 'RDS', 'Security Groups', 'Docker', 'Transit Gateway'],
-    highlights: ['Multi-VPC', 'Routing', 'Cloud Security']
-  },
-  {
-    id: 'ai',
-    title: 'AI & Computer Vision',
-    icon: Brain,
-    badge: 'ML',
-    description: 'Xây dựng mô hình AI cho nhận diện và phân tích hình ảnh thời gian thực.',
-    tools: ['Python', 'TensorFlow', 'Keras', 'OpenCV', 'MTCNN', 'CNN'],
-    highlights: ['88.5% Accuracy', 'Image Pipelines', 'Realtime Vision']
-  },
-  {
     id: 'backend',
     title: 'Backend & Database',
     icon: Database,
@@ -37,6 +19,24 @@ const skillGroups = [
     description: 'Tạo giao diện rõ ràng, phản hồi nhanh và thân thiện với người dùng.',
     tools: ['React', 'Tailwind', 'HTML5', 'CSS3', 'Figma', 'Responsive UI'],
     highlights: ['User-first', 'Clean UI', 'Mobile-ready']
+  },
+  {
+    id: 'cloud',
+    title: 'Cloud & Infrastructure',
+    icon: Cloud,
+    badge: 'AWS',
+    description: 'Thiết kế hạ tầng an toàn, mở rộng và dễ quản lý trên nền tảng AWS.',
+    tools: ['AWS VPC', 'EC2', 'RDS', 'Security Groups', 'Docker', 'Transit Gateway'],
+    highlights: ['Multi-VPC', 'Routing', 'Cloud Security']
+  },
+  {
+    id: 'ai',
+    title: 'AI & Computer Vision',
+    icon: Brain,
+    badge: 'ML',
+    description: 'Xây dựng mô hình AI cho nhận diện và phân tích hình ảnh thời gian thực.',
+    tools: ['Python', 'TensorFlow', 'Keras', 'OpenCV', 'MTCNN', 'CNN'],
+    highlights: ['88.5% Accuracy', 'Image Pipelines', 'Realtime Vision']
   }
 ];
 
